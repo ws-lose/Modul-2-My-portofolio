@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <style>
+        *, html, body {
+            margin: 0;
+            padding: 0;
+        }
+        .judul {
+            text-align: center;
+            padding-top: 15px;
+            margin: 0px 0px 0px 20px;
+            font-size: 25px;
+        }
+        header {
+            background-color: rgba(1, 0, 46, 0.87);
+            color: white;
+            margin-bottom: 30px;
+        }
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            height: 40px;
+        }
+        .nav-link {
+            color: rgb(255, 255, 255);
+            border-radius: 15px;
+            text-decoration: none;
+            padding: 10px;
+            margin: 10px;
+            height: 40px;
+            width: 40px;
+            position: relative;
+            right: 50px;
+        }
+        .nav-link:hover {
+            background-color: rgb(255, 255, 255);
+            color: rgb(1, 0, 46);
+            transition: 0.3s;
+        }
+        /* About Styles */
+        .about-main {
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 50px;
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+            box-shadow: 11px 6px 16px 0px rgba(0, 0, 0, 0.74);
+            -webkit-box-shadow: 11px 6px 16px 0px rgba(0, 0, 0, 0.74);
+            -moz-box-shadow: 11px 6px 16px 0px rgba(0, 0, 0, 0.74);
+            flex-wrap: wrap;
+        }
+        /* teks penjelasan saya */
+        .penjelasan {
+            text-align: center;
+            margin-bottom: 30px;
+            color: rgb(0, 0, 0);
+        }
+        /* efek teks mengetik */
+        .typing {
+            font-family: 'Times New Roman', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 30px;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: .15em solid rgba(255, 255, 255, 0.85);
+            width: 30ch;
+            margin: 0 auto;
+            animation: typing 2.6s steps(30, end) 0.4s forwards, blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from {width: 0;}
+            to {width: 30ch;}
+        }
+
+        @keyframes blink-caret {
+            50% {border-color: transparent;}
+        }
+        /* judul profile */
+        .judul-profile {
+            font-size: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        /* keseluruhan profile */
+        .profile {
+            border-radius: 100px;
+            color: rgb(0, 0, 0);
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+            flex-wrap: wrap;
+        }
+        /* foto profile hal about */
+        .img-content {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20%;
+            border: 5px solid white;
+        }
+        /* perubahan foto profile */
+        .img-content:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease-in-out;
+        }
+        /* caption foto profile */
+        .caption-foto {
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        /* info profile */
+        .profile-info {
+            margin-top: 50px;
+            margin-left: 30px;
+            flex: 1;
+            min-width: 250px;
+        }
+        /* soft skills */
+        .soft-skills {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        /* skills */
+        .skills {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        /* list skills */
+        .skills li {
+            border: 1px solid rgb(0, 0, 0);
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            list-style-type: none;
+            color: rgb(0, 0, 0);
+            font-weight: 600;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            -webkit-box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            -moz-box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease;
+        }
+        /* efek hover pada skills */
+        /* .skills li:hover {
+            background-color: rgb(27, 27, 27);
+            color: white;
+        } */
+        /* link kontak */
+        .contact-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            border: 1px solid rgb(0, 0, 0);
+            background-color: rgba(1, 0, 46, 0.87);
+            color: rgb(255, 255, 255);
+            list-style-type: none;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 600;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            -webkit-box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            -moz-box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease;
+        }
+        /* efek hover pada link kontak */
+        .contact-link:hover {
+            background-color: rgba(22, 0, 150, 0.87);
+            color: rgb(255, 255, 255);
+        }
+
+        @media (max-width: 640) {
+            .profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-info {
+                order: 2;
+            }
+
+            .profile-figure {
+                order: 1;
+                margin-bottom: 16px;
+            }
+
+            .about-footer {
+                font-size: 14px;
+            }
+        }
+        /* Pengalaman */
+        .pengalaman {
+            margin-top: 30px;
+            margin-left: 30px;
+            color: rgb(0, 0, 0);
+        }
+        /* list Pengalaman */
+        .experience {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        /* list Pengalaman */
+        .experience li {
+            border: 1px solid rgb(0, 0, 0);
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            list-style-type: none;
+            text-decoration: none;
+            color: rgb(0, 0, 0);
+            font-weight: 600;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            -webkit-box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            -moz-box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease;
+        }
+        /* efek hover pada list Pengalaman */
+        /* .experience li:hover {
+            background-color: rgb(27, 27, 27);
+            color: white;
+        }    */
+         .heading-daftar{
+            color: rgb(0, 0, 0);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+        footer {
+            margin-top: 30px;
+            max-width: 100%;
+            height: 30px;
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1 class="judul">My Profile</h1>
+        <nav>
+            <ul>
+                <a href="/modul 2/myPorto.html" class="nav-link">Home</a>
+                <a href="/modul 1/prak1 heading/prak1_heading.html" class="nav-link">Profile</a>
+                <a href="/modul 2/project.html" class="nav-link">Projects</a>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="about-main" id="about-main">
+            <section class="penjelasan">
+            <h1 class="typing">Halo, saya Mohamad Zainal Arifin</h1>
+            <p>Saya seorang mahasiswa yang sedang belajar membuat website sederhana menggunakan HTML dan CSS. 
+               Saya sangat tertarik dengan dunia pemrograman web dan berharap dapat mengembangkan keterampilan saya lebih lanjut di bidang ini.</p>
+            </section>
+
+        <section class="profile">
+            <figure class="profile-figure">
+            <h2 class="judul-profile">Profil Saya</h2>
+            <img src="/modul 2/fotoSaya.png" alt="foto bareng" class="img-content">
+            <figcaption class="caption-foto">Foto Saya</figcaption>
+            </figure>
+            <div class="profile-info">
+            <p>Nama         : Mohamad Zainal Arifin<br>
+               Jurusan      : Sistem Informasi<br>
+               Universitas  : Institut Teknologi Mojosari<br>
+               Hobi         : Membaca, Coding, dan Bermain Game</p>
+
+            <h3 class="soft-skills">Soft skills</h3>
+            <ul class="skills">
+                <li>HTML & CSS dasar</li>
+                <li>Java dasar</li>
+                <li>Git & GitHub</li>
+            </ul>
+
+            <a href="/modul 2/project.html" class="contact-link">My Projects</a>
+            </div>
+        </section>
+
+        <section class="pengalaman">
+            <h2>Pengalaman Singkat</h2>
+            <ul class="experience">
+                <li>Belajar HTML dan CSS</li>
+                <li>Membuat website sederhana</li>
+                <li>Membuat app kasir dan presensi guru via QR berbasis bahasa pemrograman java sederhana</li>
+                <li>Belajar Git dan GitHub</li>
+            </ul>
+        </section>
+        <div class="heading-daftar">
+            <h1>Heading 1</h1>
+            <h2>Heading 2</h2>
+            <h3>Heading 3</h3>
+            <h4>Heading 4</h4>
+            <h5>Heading 5</h5>
+            <h6>Heading 6</h6>
+        </div>
+    </main>
+    <!-- ini adalah footer -->
+    <footer class="footer">
+        <p>&copy; Mohamad Zainal Arifin 2026</p>
+    </footer>
+</body>
+</html>
